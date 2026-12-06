@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>⚡ Firefox Smart Setup</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --card: #171a23;
+      --border: #282d3d;
+      --text: #e6e9f2;
+      --muted: #98a2b3;
+      --accent: #ff7139;
+      --accent-2: #6366f1;
+      --ok: #22c55e;
+      --code-bg: #0b0d12;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, rgba(255,113,57,0.12), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(99,102,241,0.12), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .container {
+      width: 100%;
+      max-width: 760px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .badge-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .os-switch {
+      display: inline-flex;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .os-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: all 0.15s ease;
+    }
+    .os-btn.active {
+      background: linear-gradient(135deg, var(--accent), #e0531f);
+      color: #fff;
+    }
+    .detected-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok);
+    }
+    .cmd-card {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .cmd-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    pre {
+      margin: 0;
+      overflow-x: auto;
+      font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: #f8fafc;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #e0531f);
+      color: #fff;
+      flex: 1 1 220px;
+      justify-content: center;
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+      flex: 1 1 180px;
+      justify-content: center;
+    }
+    .btn-copied {
+      background: var(--ok) !important;
+      color: #06210f !important;
+    }
+    .steps {
+      background: rgba(255,255,255,0.025);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+    }
+    .steps h2, .features h2 {
+      margin: 0 0 10px;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+    .steps ol {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+    .steps code, .features code {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #f1f5f9;
+      font-size: 0.84rem;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .feat {
+      background: rgba(255,255,255,0.025);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .feat strong {
+      display: block;
+      font-size: 0.88rem;
+      margin-bottom: 4px;
+    }
+    .feat span {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.45;
+      display: block;
+    }
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+    .warn {
+      display: none;
+      margin-bottom: 16px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fcd34d;
+      font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="title-wrap">
+        <div class="badge-icon">⚡</div>
+        <div>
+          <h1>Firefox Smart Setup</h1>
+          <p class="subtitle">WinOpt v4.7 + Ottimizzazioni RAM, SSD &amp; Video Hardware</p>
+        </div>
+      </div>
+      <div class="os-switch" role="tablist" aria-label="Sistema operativo">
+        <button class="os-btn" id="btn-linux" type="button">Linux</button>
+        <button class="os-btn" id="btn-windows" type="button">Windows</button>
+      </div>
+    </header>
+
+    <div class="detected-pill">
+      <span class="dot"></span>
+      <span id="detected-text">Rilevamento sistema operativo…</span>
+    </div>
+
+    <div class="warn" id="local-warn">
+      Stai aprendo la pagina in locale (<code>file://</code>). Dopo la pubblicazione su GitHub Pages il comando a 1 riga punterà automaticamente al tuo URL HTTPS.
+    </div>
+
+    <section class="cmd-card">
+      <div class="cmd-label" id="cmd-label">Comando rapido (1 riga)</div>
+      <pre id="cmd-text"></pre>
+    </section>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="copy-btn" type="button">📋 Copia comando</button>
+      <a class="btn btn-secondary" id="download-btn" download>⬇️ Scarica script</a>
+    </div>
+
+    <section class="steps">
+      <h2 id="steps-title">Come applicarlo in 10 secondi</h2>
+      <ol id="steps-list"></ol>
+    </section>
+
+    <section class="features">
+      <div class="feat">
+        <strong>🛡️ Privacy &amp; Debloat</strong>
+        <span>Telemetria, Studies, Pocket, Stories, meteo e sponsor disattivati. ETP completo + GPC attivo.</span>
+      </div>
+      <div class="feat">
+        <strong>🚀 RAM, SSD &amp; GPU</strong>
+        <span>Unload tab inattive (5 min), sessionstore ogni 2 min, cache RAM limitata e VA-API hardware su Linux.</span>
+      </div>
+      <div class="feat">
+        <strong>✨ UI &amp; Gemini Sidebar</strong>
+        <span>Barra compatta (<code>userChrome.css</code>), Smart Toolbar, sidebar moderna a destra con Gemini.</span>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Backup automatico prima di ogni modifica (reversibile con <code id="revert-flag">--revert</code>).</span>
+      <span>Verifica dopo il riavvio: <code>about:policies</code></span>
+    </footer>
+  </main>
+
+  <script>
+    const isFileProtocol = window.location.protocol === 'file:';
+    if (isFileProtocol) {
+      document.getElementById('local-warn').style.display = 'block';
+    }
+
+    const baseHref = window.location.href.replace(/[#?].*$/, '');
+    const linuxUrl = new URL('setup-linux.sh', baseHref).href;
+    const winUrl = new URL('setup-windows.ps1', baseHref).href;
+
+    const configs = {
+      linux: {
+        label: 'Comando Terminale Linux (Bash)',
+        cmd: `curl -fsSL "${linuxUrl}" | bash`,
+        downloadHref: 'setup-linux.sh',
+        downloadName: 'setup-linux.sh',
+        revertFlag: '--revert',
+        steps: [
+          'Clicca <strong>Copia comando</strong> qui sopra.',
+          'Apri il Terminale (<code>Ctrl + Alt + T</code>), incolla e premi <strong>Invio</strong>.',
+          'Inserisci la password di sistema nella finestra di conferma (Firefox si chiuderà brevemente per salvare le modifiche).',
+          'Riapri Firefox e verifica tutto in <code>about:policies</code> e <code>about:support</code>.'
+        ]
+      },
+      windows: {
+        label: 'Comando PowerShell Windows (come Amministratore)',
+        cmd: `irm "${winUrl}" | iex`,
+        downloadHref: 'setup-windows.ps1',
+        downloadName: 'setup-windows.ps1',
+        revertFlag: '-Revert',
+        steps: [
+          'Clicca <strong>Copia comando</strong> qui sopra (oppure scarica <code>setup-windows.ps1</code>).',
+          'Apri <strong>PowerShell come Amministratore</strong> (tasto destro su Start → Terminale / PowerShell Amministratore).',
+          'Incolla il comando e premi <strong>Invio</strong> (Firefox verrà chiuso brevemente dopo il backup).',
+          'Riapri Firefox e verifica tutto in <code>about:policies</code>.'
+        ]
+      }
+    };
+
+    const ua = (navigator.userAgent || '').toLowerCase();
+    const detectedOS = ua.includes('win') ? 'windows' : 'linux';
+
+    function selectOS(os) {
+      const cfg = configs[os];
+      document.getElementById('btn-linux').classList.toggle('active', os === 'linux');
+      document.getElementById('btn-windows').classList.toggle('active', os === 'windows');
+      document.getElementById('cmd-label').textContent = cfg.label;
+      document.getElementById('cmd-text').textContent = cfg.cmd;
+      const dl = document.getElementById('download-btn');
+      dl.href = cfg.downloadHref;
+      dl.setAttribute('download', cfg.downloadName);
+      document.getElementById('revert-flag').textContent = cfg.revertFlag;
+      document.getElementById('steps-list').innerHTML = cfg.steps.map(s => `<li>${s}</li>`).join('');
+    }
+
+    document.getElementById('detected-text').textContent =
+      detectedOS === 'windows' ? 'Sistema rilevato automaticamente: Windows' : 'Sistema rilevato automaticamente: Linux';
+
+    document.getElementById('btn-linux').addEventListener('click', () => selectOS('linux'));
+    document.getElementById('btn-windows').addEventListener('click', () => selectOS('windows'));
+
+    document.getElementById('copy-btn').addEventListener('click', async () => {
+      const text = document.getElementById('cmd-text').textContent;
+      const btn = document.getElementById('copy-btn');
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = '✓ Comando copiato!';
+        btn.classList.add('btn-copied');
+        setTimeout(() => {
+          btn.textContent = '📋 Copia comando';
+          btn.classList.remove('btn-copied');
+        }, 2000);
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(document.getElementById('cmd-text'));
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        btn.textContent = 'Testo selezionato (premi Ctrl+C)';
+      }
+    });
+
+    selectOS(detectedOS);
+  </script>
+</body>
+</html>
