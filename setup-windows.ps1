@@ -178,7 +178,8 @@ $PolicyJson = @'
       "Install": [
         "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi",
         "https://addons.mozilla.org/firefox/downloads/latest/sponsorblock/latest.xpi",
-        "https://addons.mozilla.org/firefox/downloads/latest/video-downloadhelper/latest.xpi"
+        "https://addons.mozilla.org/firefox/downloads/latest/video-downloadhelper/latest.xpi",
+        "https://addons.mozilla.org/firefox/downloads/latest/auto-tab-discard/latest.xpi"
       ]
     },
     "RequestedLocales": ["it"],
